@@ -35,3 +35,11 @@
   border-radius: 100% 0 100% 0;
   background: linear-gradient(100deg, #BF8480 48%, #C8AD89 50%, #BF8480 53%);
 }
+@media (max-width: 700px), (pointer: coarse) {
+  .flower-bed:nth-child(2), .flower-bed:nth-child(4),
+  .flower-bed:nth-child(5), .flower-bed:nth-child(6) { display: none; }
+  .flower-field .flower__grass, .flower-field .flower__g-long,
+  .flower-field .flower__g-right, .flower-field .flower__g-front,
+  .flower-field .flower__g-fr, .flower-field .long-g { display: none; }
+  .flower-field .flower-bed::after { filter: none; background: radial-gradient(ellipse, #43151C30, transparent 70%); }
+}

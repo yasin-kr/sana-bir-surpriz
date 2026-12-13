@@ -29,11 +29,25 @@ export default function ButterflyJourney({ origin, onFollow }) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   useEffect(() => {
-    const flower = document.querySelectorAll('.flower-bed')[7]?.querySelector('.lily-blossom');
-    const box = flower?.getBoundingClientRect();
-    if (box) setLanding({ x: box.left + box.width * .5, y: box.top + box.height * .38 });
+    function placeButterfly() {
+      const margin = 60;
+      const boxes = [...document.querySelectorAll('.lily-blossom')]
+        .map(flower => flower.getBoundingClientRect())
+        .filter(box => box.width > 0 && box.left + box.width / 2 > margin &&
+          box.right - box.width / 2 < innerWidth - margin &&
+          box.top > margin && box.top < innerHeight - margin);
+      const box = boxes.sort((a, b) =>
+        Math.abs(a.left + a.width / 2 - innerWidth / 2) -
+        Math.abs(b.left + b.width / 2 - innerWidth / 2))[0];
+      setLanding({
+        x: Math.max(margin, Math.min(innerWidth - margin, box ? box.left + box.width / 2 : innerWidth / 2)),
+        y: Math.max(margin, Math.min(innerHeight - margin, box ? box.top + box.height * .38 : innerHeight * .74)),
+      });
+    }
+    placeButterfly();
+    window.addEventListener('resize', placeButterfly);
     const land = setTimeout(() => setPhase('perched'), reduced ? 0 : 3200);
-    return () => { clearTimeout(land); clearTimeout(timer.current); };
+    return () => { clearTimeout(land); clearTimeout(timer.current); window.removeEventListener('resize', placeButterfly); };
   }, [reduced]);
 
   function follow() {

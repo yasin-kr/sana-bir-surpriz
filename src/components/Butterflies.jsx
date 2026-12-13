@@ -12,6 +12,7 @@ const flock = Array.from({ length: 48 }, (_, i) => ({
 }));
 
 export default function Butterflies({ origin }) {
+  const [compact] = useState(() => matchMedia('(max-width: 700px), (pointer: coarse)').matches);
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     const timer = setTimeout(() => setVisible(false), 14000);
@@ -19,10 +20,10 @@ export default function Butterflies({ origin }) {
   }, []);
   if (!visible) return null;
   return <div className="butterfly-flock" aria-hidden="true">
-    {flock.map((butterfly, i) => <div key={i} className="butterfly-flight" style={{
+    {(compact ? flock.filter((_, i) => i % 3 === 0) : flock).map((butterfly, i) => <div key={i} className="butterfly-flight" style={{
       '--origin-x': `${origin.x}px`, '--origin-y': `${origin.y}px`,
-      '--destination-x': `${butterfly.x}%`, '--destination-y': `${butterfly.y}%`,
-      '--size': `${butterfly.size}px`, '--delay': `${butterfly.delay}s`,
+      '--destination-x': `${compact ? 18 + butterfly.x * .64 : butterfly.x}vw`, '--destination-y': `${butterfly.y}dvh`,
+      '--size': `${compact ? Math.min(butterfly.size, 64) : butterfly.size}px`, '--delay': `${butterfly.delay}s`,
       '--flight-time': `${butterfly.duration}s`, '--tilt': `${butterfly.tilt}deg`,
       '--wing-time': `${.62 + (i % 5) * .07}s`, color: colors[i % colors.length],
     }}>

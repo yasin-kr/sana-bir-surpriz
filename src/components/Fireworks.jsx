@@ -8,11 +8,12 @@ export default function Fireworks() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const compact = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
     let width, height, frame, previous, elapsed = 0, nextLaunch = .3;
     const rockets = [], sparks = [];
     function resize() {
       width = canvas.clientWidth; height = canvas.clientHeight;
-      const ratio = Math.min(devicePixelRatio || 1, 2);
+      const ratio = Math.min(devicePixelRatio || 1, compact ? 1 : 2);
       canvas.width = width * ratio; canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     }
@@ -20,7 +21,7 @@ export default function Fireworks() {
     function burst(x, y) {
       fireworkBoom();
       const hue = [38, 350, 18, 45][Math.floor(Math.random() * 4)];
-      const number = reduced ? 35 : 150;
+      const number = reduced ? 35 : compact ? 60 : 150;
       for (let i = 0; i < number; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = (40 + Math.random() * 160) * Math.min(width / 700, 1);
@@ -37,7 +38,7 @@ export default function Fireworks() {
       if (elapsed > nextLaunch && elapsed < 23) {
         rockets.push({ x: width * (.12 + Math.random() * .76), y: height + 10,
           target: height * (.12 + Math.random() * .3), vx: (Math.random() - .5) * 45, vy: -height * .78, trail: [] });
-        nextLaunch = elapsed + (reduced ? 3.5 : 1.05 + Math.random() * .8);
+        nextLaunch = elapsed + (reduced ? 3.5 : (compact ? 1.8 : 1.05) + Math.random() * .8);
       }
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];

@@ -1,5 +1,5 @@
 .butterfly-flock { position: absolute; inset: 0; z-index: 8; overflow: hidden; pointer-events: none; }
-.butterfly-flight { position: absolute; width: var(--size); aspect-ratio: 4 / 3; animation: butterfly-scatter var(--flight-time) var(--delay) both; }
+.butterfly-flight { position: absolute; left: 0; top: 0; width: var(--size); aspect-ratio: 4 / 3; animation: butterfly-scatter var(--flight-time) var(--delay) both; }
 .butterfly { position: relative; width: 100%; height: 100%; transform: rotate(var(--tilt)); perspective: 400px; transform-style: preserve-3d; }
 .butterfly-wing, .butterfly-body { position: absolute; inset: 0; background: url('/media/butterfly-natural.png') center / 100% 100% no-repeat; }
 .butterfly-wing { transform-origin: 50% 50%; animation: butterfly-flap-left var(--wing-time) ease-in-out infinite; }
@@ -17,14 +17,23 @@
   65% { transform: rotateY(48deg); }
 }
 @keyframes butterfly-scatter {
-  0% { left: var(--origin-x); top: var(--origin-y); transform: translate(-50%, -50%) scale(.15); opacity: 0; }
+  0% { transform: translate(var(--origin-x), var(--origin-y)) translate(-50%, -50%) scale(.15); opacity: 0; }
   5% { opacity: 1; }
-  28% { left: var(--destination-x); top: var(--destination-y); transform: translate(-50%, -50%) scale(1); opacity: 1; }
-  45% { left: var(--destination-x); top: var(--destination-y); transform: translate(-15%, -85%) rotate(12deg); }
-  65% { left: var(--destination-x); top: var(--destination-y); transform: translate(-80%, -20%) rotate(-8deg); opacity: 1; }
+  28% { transform: translate(var(--destination-x), var(--destination-y)) translate(-50%, -50%) scale(1); opacity: 1; }
+  45% { transform: translate(var(--destination-x), var(--destination-y)) translate(-15%, -85%) rotate(12deg); }
+  65% { transform: translate(var(--destination-x), var(--destination-y)) translate(-80%, -20%) rotate(-8deg); opacity: 1; }
   83% { opacity: .9; }
-  100% { left: var(--destination-x); top: -15%; transform: translate(-30%, -50%) rotate(15deg); opacity: 0; }
+  100% { transform: translate(var(--destination-x), -15vh) translate(-30%, -50%) rotate(15deg); opacity: 0; }
 }
+/* Separate half-width surfaces avoid clipped 3D wing layers on mobile WebKit. */
+@media (max-width: 700px), (pointer: coarse) {
+  .butterfly { perspective: none; transform-style: flat; }
+  .butterfly-wing { width: 50%; right: auto; background-size: 200% 100%; clip-path: none; animation-name: mobile-wing-flap; }
+  .butterfly-wing-left { background-position: left center; transform-origin: right center; }
+  .butterfly-wing-right { left: 50%; background-position: right center; transform-origin: left center; }
+  .butterfly-body { transform: none; }
+}
+@keyframes mobile-wing-flap { 0%, 100% { transform: scaleX(.98); } 45% { transform: scaleX(.28); } 65% { transform: scaleX(.62); } }
 @media (prefers-reduced-motion: reduce) {
   .butterfly-flight { left: var(--destination-x); top: var(--destination-y); opacity: .5; }
   .butterfly-wing { animation: none; }

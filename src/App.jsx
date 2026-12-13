@@ -72,7 +72,7 @@ export default function App() {
       <video className="sea-opening-video" src={`${import.meta.env.BASE_URL}media/garden-breeze.mp4`} autoPlay muted loop playsInline preload="auto"
         onPlaying={() => setPlayBlocked(false)} ref={videoRef} aria-label="Yeşil bahçe videosu" />
       <div className="garden-shade" aria-hidden="true" />
-      <FlowerField />
+      <FlowerField following={following} />
       {playBlocked && <button className="sea-play" onClick={() => {
         videoRef.current?.play().then(() => setPlayBlocked(false)).catch(() => {});
       }}>Videoyu başlat</button>}
