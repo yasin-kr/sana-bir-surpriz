@@ -1,0 +1,23 @@
+﻿.welcome-gate { position: fixed; inset: 0; z-index: 10; overflow: hidden; isolation: isolate; background: #d5b9a2 url('/media/seaside-poster.jpg') center / cover; }
+.seaside-film, .seaside-tint { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.seaside-tint { background: linear-gradient(180deg, #27273710, transparent 45%, #9c795126); }
+.gate-scene { position: absolute; inset: 0; perspective: 1400px; }
+.gate-frame { position: absolute; bottom: 5%; left: 50%; translate: -50% 0; width: min(84vw, 49svh, 510px); aspect-ratio: 2 / 3; perspective: 1400px; transform-style: preserve-3d; }
+.doorway-dark { position: absolute; inset: 13% 18% 14.5%; background: radial-gradient(ellipse at center, #542437, #190e16 75%); }
+.door-stone-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; clip-path: polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 18% 13%, 18% 85.5%, 82% 85.5%, 82% 13%, 18% 13%, 0% 0%); }
+.gate-leaf { position: absolute; inset: 0; background: url('/media/real-oak-door.png') center / 100% 100% no-repeat; backface-visibility: hidden; transition: transform 1.55s cubic-bezier(.3,.05,.2,1); }
+.gate-left { clip-path: polygon(18% 13%, 50% 13%, 50% 85.5%, 18% 85.5%); transform-origin: 18% 50%; }
+.gate-right { clip-path: polygon(50% 13%, 82% 13%, 82% 85.5%, 50% 85.5%); transform-origin: 82% 50%; }
+.gate-unlock { position: absolute; left: 50%; top: 49%; translate: -50% -50%; border: 0; background: none; padding: 12px 20px; display: grid; justify-items: center; gap: 8px; color: #fff3d8; transition: opacity .3s, transform .4s; }
+.heart-lock { width: clamp(43px, 8svh, 64px); filter: drop-shadow(2px 4px 3px #1c100ba0); transition: transform .3s; }
+.gate-unlock:hover .heart-lock { transform: translateY(-2px); }
+.gate-unlock span { font: italic clamp(.95rem, 2.1svh, 1.2rem) Georgia, serif; text-shadow: 0 2px 5px #1b100b, 0 0 12px #1b100b; white-space: nowrap; }
+.gate-unlock:focus-visible { outline-color: #ffe3aa; border-radius: 8px; }
+.gate-caption { position: absolute; bottom: 1%; width: 100%; text-align: center; font: italic .9rem Georgia, serif; color: #fff6e7; text-shadow: 0 1px 8px #382b21; }
+.is-opening .gate-left { transform: rotateY(-100deg); }
+.is-opening .gate-right { transform: rotateY(100deg); }
+.is-opening .gate-unlock { opacity: 0; transform: translateY(8px) scale(.9); pointer-events: none; }
+.is-opening { animation: gate-depart 1.9s both; pointer-events: none; }
+@keyframes gate-depart { 0%, 65% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media (max-height: 490px) { .gate-frame { width: 55svh; bottom: 3%; } .gate-caption { display: none; } .gate-unlock { gap: 2px; } .heart-lock { width: 35px; } }
+@media (prefers-reduced-motion: reduce) { .welcome-gate *, .welcome-gate { animation: none !important; transition: none !important; } }

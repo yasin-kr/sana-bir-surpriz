@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sana bir şey söyleyeceğim</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #fff0e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #190e16; }
+  [hidden] { display: none !important; }
+  main { position: relative; isolation: isolate; min-height: 100svh; display: grid; place-items: center; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 46%, #542437, transparent 69%), linear-gradient(150deg,#24121c,#140c15); }
+  main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(circle, #ffdfd63a 1px, transparent 1px); background-size: 51px 51px;
+    mask-image: radial-gradient(ellipse, transparent 24%, black 90%); }
+  button { color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible { outline: 2px solid #ffe0cb; outline-offset: 7px; }
+  .intro { position: absolute; top: 24%; left: 0; right: 0; margin: 0 auto; width: min(90%, 550px); text-align: center;
+    font: normal clamp(1.75rem, 7vw, 3.5rem)/1.06 Georgia, serif; text-wrap: balance; transition: opacity .3s; }
+  .center { position: absolute; top: 54%; left: 50%; translate: -50% -50%; text-align: center; }
+  #hold { --fill: 0deg; width: 91px; aspect-ratio: 1; border-radius: 50%; border: 0; display: inline-grid; place-items: center;
+    background: conic-gradient(#f3b89f var(--fill), #805064 var(--fill)); box-shadow: 0 0 45px #df728340;
+    touch-action: none; user-select: none; -webkit-touch-callout: none; }
+  #hold::before { content: "♡"; display: grid; place-items: center; width: calc(100% - 4px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 32% 22%, #803a53, #3a1729 80%); font-size: 1.85rem; }
+  #hint { position: absolute; width: max-content; max-width: 85vw; top: 100%; left: 50%; translate: -50% 0; margin-top: 17px;
+    color: #f0cccf; font-size: .9rem; }
+  main[data-state="holding"] .intro, main[data-state="ready"] .intro { opacity: 0; }
+  #balloon { position: absolute; z-index: 1; top: calc(54% - 60px); left: 50%; width: clamp(90px, 23vw, 137px); aspect-ratio: .81;
+    translate: -50% -100%; padding: 0; border: 0; border-radius: 49% 51% 49% 51% / 42% 42% 58% 58%;
+    background: radial-gradient(ellipse at 32% 23%, #ffc9c7ab, transparent 23%), radial-gradient(ellipse at 35% 26%, #dc6b85, #9d2b50 57%, #4f102c);
+    box-shadow: inset -9px -12px 19px #43051c80, 0 12px 55px #ef6c8159;
+    transform-origin: 50% 100%; transform: scale(var(--size, .06)); pointer-events: none; }
+  #balloon::before { content: ""; position: absolute; top: 98%; left: calc(50% - 5px); width: 10px; height: 9px;
+    background: #ac4261; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  #balloon::after { content: ""; position: absolute; top: calc(100% + 6px); left: 50%; width: 10px; height: 36px;
+    border-left: 1px solid #f9b9ac9e; border-radius: 42% 0 0 46%; }
+  #balloon.flying { top: 44%; transition: top .95s cubic-bezier(.19,.75,.37,1); }
+  #balloon.floating { pointer-events: auto; animation: float 3.1s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translate(9px,-8px) rotate(4deg); } }
+  #pop-hint { position: absolute; top: calc(44% + 51px); text-align: center; padding: 0 1rem; }
+  .letter { width: min(89%, 650px); padding: 2.6rem clamp(1.3rem,5vw,3.4rem); text-align: center;
+    border: 1px solid #ffddcf40; border-radius: 6px; background: #321824e8; box-shadow: 0 20px 80px #10061080; }
+  .letter h2 { font: normal clamp(1.55rem,5vw,2.75rem)/1.15 Georgia, serif; margin: 0 0 1.1rem; text-wrap: balance; }
+  .letter p { font-size: clamp(.95rem,3.5vw,1.15rem); line-height: 1.55; text-wrap: balance; }
+  .letter .closing { color: #ffc6b4; font: italic clamp(1.65rem,6vw,2.7rem)/1.1 Georgia, serif; margin: 1.4rem 0 .9rem; }
+  .letter .aside { color: #efc8ce; font-size: .85rem; }
+  .letter > * { animation: appear .65s both; animation-delay: calc(var(--step,0) * .42s); }
+  @keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+  #replay { display: inline-block; margin-top: .8rem; background: transparent; border: 1px solid #ffd4c65c;
+    border-radius: 30px; padding: .55rem 1rem; font-size: .8rem; }
+  .paper { position: absolute; z-index: 2; pointer-events: none; width: 6px; height: 10px; border-radius: 2px; }
+  @media (max-height: 490px) { .intro { top: 12%; } #balloon { width: 68px; } .letter { padding-block: 1.15rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<main data-state="idle">
+  <h1 class="intro">Sana söyleyeceğim bir şey var.</h1>
+  <div class="center">
+    <button id="hold" aria-label="Daireye basılı tut" aria-describedby="hint"></button>
+    <p id="hint" role="status">Daireye basılı tut</p>
+  </div>
+  <button id="balloon" aria-label="Balonu patlat" aria-describedby="pop-hint" disabled hidden></button>
+  <p id="pop-hint" hidden>İçine bir şey sakladım. Patlat bakalım.</p>
+  <section class="letter" aria-labelledby="letter-title" hidden>
+    <h2 id="letter-title" tabindex="-1">O gece saat yedi olmuştu.<br>Ben hâlâ sana yazacak bir şey arıyordum.</h2>
+    <p style="--step:1">Şimdi de gün içinde komik bir şey olunca aklıma ilk “Bunu ona anlatayım” geliyor.</p>
+    <p class="closing" style="--step:2">İyi ki denk geldik, güzelim.</p>
+    <p class="aside" style="--step:3">Gülümsediysen bana da söyle. Buradan göremiyorum.</p>
+    <button id="replay" style="--step:4">Bir daha</button>
+  </section>
+</main>
+<script>
+  const main = document.querySelector('main');
+  const intro = document.querySelector('.intro');
+  const center = document.querySelector('.center');
+  const hold = document.querySelector('#hold');
+  const hint = document.querySelector('#hint');
+  const balloon = document.querySelector('#balloon');
+  const popHint = document.querySelector('#pop-hint');
+  const letter = document.querySelector('.letter');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const holdDuration = 1900;
+  let activeInput = null;
+  let frame;
+  let audio;
+
+  function begin(input) {
+    if (main.dataset.state !== 'idle') return;
+    activeInput = input;
+    main.dataset.state = 'holding';
+    balloon.hidden = false;
+    const start = performance.now();
+    function inflate(now) {
+      const progress = Math.min(1, Math.max(0, (now - start) / holdDuration));
+      hold.style.setProperty('--fill', progress * 360 + 'deg');
+      balloon.style.setProperty('--size', .06 + .94 * progress);
+      if (progress < 1) {
+        frame = requestAnimationFrame(inflate);
+      } else {
+        main.dataset.state = 'ready';
+        hint.textContent = 'Şimdi bırak.';
+      }
+    }
+    frame = requestAnimationFrame(inflate);
+  }
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    activeInput = null;
+    main.dataset.state = 'idle';
+    balloon.disabled = true;
+    balloon.hidden = popHint.hidden = letter.hidden = true;
+    balloon.className = '';
+    balloon.style.removeProperty('--size');
+    hold.style.removeProperty('--fill');
+    intro.hidden = center.hidden = false;
+    hint.textContent = 'Daireye basılı tut';
+  }
+
+  function release(input, cancelled = false) {
+    if (input !== activeInput) return;
+    if (cancelled || main.dataset.state !== 'ready') {
+      reset();
+      return;
+    }
+    activeInput = null;
+    main.dataset.state = 'flying';
+    intro.hidden = center.hidden = true;
+    balloon.classList.add('flying');
+    setTimeout(() => {
+      balloon.classList.add('floating');
+      balloon.disabled = false;
+      popHint.hidden = false;
+      balloon.focus({preventScroll:true});
+    }, motion.matches ? 0 : 950);
+  }
+
+  hold.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || activeInput !== null) return;
+    hold.setPointerCapture(event.pointerId);
+    begin(event.pointerId);
+  });
+  hold.addEventListener('pointerup', event => release(event.pointerId));
+  hold.addEventListener('pointercancel', event => release(event.pointerId, true));
+  hold.addEventListener('lostpointercapture', event => release(event.pointerId, true));
+  hold.addEventListener('contextmenu', event => event.preventDefault());
+  hold.addEventListener('keydown', event => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    if (!event.repeat) begin(event.key);
+  });
+  hold.addEventListener('keyup', event => {
+    if (event.key !== activeInput) return;
+    event.preventDefault();
+    release(event.key);
+  });
+  hold.addEventListener('blur', () => {
+    if (activeInput !== null) release(activeInput, true);
+  });
+
+  function playPop() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    audio ??= new Audio();
+    const now = audio.currentTime;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.type = 'triangle';
+    tone.frequency.setValueAtTime(370, now);
+    tone.frequency.exponentialRampToValueAtTime(55, now + .09);
+    volume.gain.setValueAtTime(.16, now);
+    volume.gain.exponentialRampToValueAtTime(.001, now + .12);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(now);
+    tone.stop(now + .13);
+    audio.resume().catch(() => {});
+  }
+
+  function confetti() {
+    if (motion.matches) return;
+    const origin = balloon.getBoundingClientRect();
+    const stage = main.getBoundingClientRect();
+    const colors = ['#f5b0a9', '#ffe0b7', '#ef769d', '#fff4e8'];
+    for (let index = 0; index < 27; index++) {
+      const piece = document.createElement('i');
+      const angle = index * Math.PI * 2 / 27;
+      const distance = 45 + Math.random() * 115;
+      const x = Math.cos(angle) * distance;
+      const y = Math.sin(angle) * distance;
+      piece.className = 'paper';
+      piece.style.left = origin.left - stage.left + origin.width / 2 + 'px';
+      piece.style.top = origin.top - stage.top + origin.height / 2 + 'px';
+      piece.style.background = colors[index % colors.length];
+      main.append(piece);
+      const flight = piece.animate([
+        {transform:'translate(0,0)', opacity:1},
+        {transform:'translate(' + x + 'px,' + y + 'px) rotate(170deg)', opacity:1, offset:.58},
+        {transform:'translate(' + x * 1.2 + 'px,' + (y + 92) + 'px) rotate(290deg)', opacity:0}
+      ], {duration: 950, easing:'ease-out'});
+      flight.onfinish = () => piece.remove();
+    }
+  }
+
+  balloon.addEventListener('click', () => {
+    if (balloon.disabled || balloon.hidden) return;
+    confetti();
+    balloon.hidden = popHint.hidden = true;
+    main.dataset.state = 'opened';
+    letter.hidden = false;
+    letter.querySelector('h2').focus({preventScroll:true});
+    playPop();
+  });
+  document.querySelector('#replay').addEventListener('click', () => {
+    reset();
+    hold.focus({preventScroll:true});
+  });
+</script>
+</html>

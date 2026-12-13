@@ -1,0 +1,48 @@
+.butterfly-journey { position: absolute; inset: 0; z-index: 12; overflow: hidden; pointer-events: none; }
+.butterfly-journey .butterfly { display: block; }
+.guide-butterfly, .daisy-butterfly { position: absolute; width: clamp(65px, 9vw, 108px); aspect-ratio: 4 / 3; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; --wing-time: .8s; --tilt: -12deg; transform: translate(-50%,-50%); z-index: 15; }
+.guide-butterfly:disabled, .daisy-butterfly:disabled { pointer-events: none; }
+.guide-butterfly { left: var(--land-x); top: var(--land-y); }
+.phase-landing .guide-butterfly { animation: guide-land 3.2s ease-in-out both; }
+.phase-perched .guide-butterfly { --wing-time: 1.7s; }
+@keyframes guide-land { from { left: var(--start-x); top: var(--start-y); transform: translate(-50%,-50%) scale(.35); } 55% { left: 60%; top: 38%; } to { left: var(--land-x); top: var(--land-y); transform: translate(-50%,-50%) scale(1); } }
+.phase-travel .guide-butterfly { animation: guide-follow 4.8s ease-in-out both; }
+@keyframes guide-follow { 0% { left: var(--land-x); top: var(--land-y); } 23% { left: 110%; top: 42%; } 24% { opacity: 0; } 30% { left: 52%; top: 43%; opacity: 0; } 40% { opacity: 1; } 70% { left: 60%; top: 38%; } 100% { left: 50%; top: calc(51% - min(40vw, 195px) * .68); } }
+.sea-opening-video { transition: transform 4.8s cubic-bezier(.35,0,.2,1), object-position 4.8s; }
+.is-following .sea-opening-video { transform: scale(1.3); object-position: 75% center; }
+.sea-opening > .flower-field { transition: transform 4.8s cubic-bezier(.35,0,.2,1), opacity 4s; }
+.is-following > .flower-field { transform: translateX(-110%) scale(1.15); opacity: 0; }
+.daisy-shore { position: absolute; inset: 0; opacity: 0; transform: translateX(100%); transition: transform 4.8s cubic-bezier(.35,0,.2,1), opacity 3s; }
+.phase-travel .daisy-shore, .phase-daisy .daisy-shore, .phase-leaving .daisy-shore, .phase-final .daisy-shore { transform: translateX(0); opacity: 1; }
+.daisy-head { position: absolute; width: min(76vw,330px); aspect-ratio: 1; left: 50%; top: 51%; transform: translate(-50%,-50%); }
+.daisy-petal, .daisy-pollen { position: absolute; inset: 0; background: url('/media/daisy-real.png') center / contain no-repeat; }
+.daisy-pollen { clip-path: circle(14% at 50% 50%); z-index: 2; }
+.daisy-petal.has-fallen { animation: daisy-fall 1.8s ease-in both; }
+@keyframes daisy-fall { from { transform: translate(0,0) rotate(0); opacity: 1; } to { transform: translate(var(--fall-drift),65vh) rotate(70deg); opacity: 0; } }
+.daisy-stem { position: absolute; left: calc(50% - 4px); top: 51%; bottom: -3%; width: 8px; background: linear-gradient(90deg,#38472b,#8b9d62 45%,#4c613b); border-radius: 60%; transform: rotate(-3deg); transform-origin: top; }
+.daisy-stem i { position: absolute; width: 75px; height: 24px; top: 45%; right: 2px; border-radius: 100% 0 100% 0; background: linear-gradient(15deg,#455b37,#91a66d); transform: rotate(25deg); transform-origin: right; }
+.daisy-stem i + i { top: 64%; left: 4px; transform: rotate(-35deg) scaleX(-1); transform-origin: left; }
+.daisy-butterfly { transition: left .8s ease, top .8s ease; --wing-time: 1.3s; }
+.phase-leaving .daisy-butterfly { animation: farewell 2.6s ease-in both; --wing-time: .6s; }
+@keyframes farewell { to { transform: translate(75vw,-65vh) rotate(25deg); opacity: 0; } }
+.daisy-message { position: absolute; left: 5%; right: 5%; bottom: 10%; text-align: center; color: #FAF0E5; font: italic clamp(1.9rem,5vw,3.5rem) Georgia,serif; text-shadow: 0 2px 14px #43151C; }
+.daisy-message p { animation: message-rise .6s ease both; }
+.butterfly-journey:not(.phase-final) .daisy-message { bottom: auto; top: max(5%, calc(51% - min(40vw, 195px) - 100px)); }
+.love-finale { padding: 20px 10px; }
+.garden-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #15251d1c, #15251d55 65%, #18271e9c); }
+.sea-opening-video { filter: brightness(.78) saturate(.72); }
+.daisy-head { width: min(80vw, 390px); filter: drop-shadow(2px 6px 7px #10201550); }
+.daisy-stem-photo { position: absolute; left: 50%; top: 51%; height: 65%; width: auto; transform: translateX(-50%); filter: brightness(.9) saturate(.75) drop-shadow(2px 3px 3px #10201540); }
+.daisy-petal { filter: contrast(1.06); }
+.daisy-petal { mask-image: radial-gradient(circle closest-side, transparent 0 32%, #000 33%); -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 32%, #000 33%); }
+.daisy-pollen { clip-path: circle(16.5% at 50% 50%); }
+.final-fireworks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 18; pointer-events: none; }
+.daisy-shore { transition: transform 4.8s cubic-bezier(.35,0,.2,1), opacity 3s, filter 1.5s; }
+.daisy-message { z-index: 20; font-weight: 600; text-shadow: 0 3px 8px #132017, 0 0 28px #132017; }
+.phase-final::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #43151CC7, #162019B8); z-index: 16; animation: message-rise 1.2s ease both; }
+.phase-final .daisy-shore { opacity: .4; filter: blur(2px); }
+.phase-final .daisy-message { bottom: auto; top: 50%; transform: translateY(-50%); left: 6%; right: 6%; }
+.phase-final .love-finale { margin: 0 auto; max-width: 1000px; padding: 28px 0; color: #FAF0E5; font: 600 clamp(2.5rem,7vw,6rem)/1.15 Georgia,serif; text-wrap: balance; text-shadow: 0 3px 18px #260b11; }
+.phase-final .love-finale::after { content: ''; display: block; width: 85px; height: 1px; margin: 28px auto 0; background: #C8AD89; }
+@keyframes message-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .guide-butterfly,.daisy-butterfly,.daisy-shore { animation: none !important; transition: none !important; } .daisy-petal.has-fallen { opacity: 0; } }
