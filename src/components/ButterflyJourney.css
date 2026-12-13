@@ -2,7 +2,7 @@
 .butterfly-journey .butterfly { display: block; }
 .guide-butterfly, .daisy-butterfly { position: absolute; width: clamp(65px, 9vw, 108px); aspect-ratio: 4 / 3; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; --wing-time: .8s; --tilt: -12deg; transform: translate(-50%,-50%); z-index: 15; }
 .guide-butterfly:disabled, .daisy-butterfly:disabled { pointer-events: none; }
-.guide-butterfly, .daisy-butterfly { display: block; height: auto; overflow: visible; appearance: none; -webkit-appearance: none; touch-action: manipulation; }
+.guide-butterfly, .daisy-butterfly { display: block; height: clamp(48.75px, 6.75vw, 81px); overflow: visible; appearance: none; -webkit-appearance: none; touch-action: manipulation; }
 .guide-butterfly > .butterfly, .daisy-butterfly > .butterfly { position: absolute; inset: 0; }
 .guide-butterfly { left: var(--land-x); top: var(--land-y); }
 .phase-landing .guide-butterfly { animation: guide-land 3.2s ease-in-out both; }

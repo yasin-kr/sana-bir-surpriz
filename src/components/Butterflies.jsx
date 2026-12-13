@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './Butterflies.css';
+import Butterfly from './Butterfly.jsx';
 
 const colors = ['#BF8480', '#C8AD89', '#FAF0E5', '#77282F'];
 const flock = Array.from({ length: 48 }, (_, i) => ({
@@ -22,12 +23,12 @@ export default function Butterflies({ origin }) {
   return <div className="butterfly-flock" aria-hidden="true">
     {(compact ? flock.filter((_, i) => i % 3 === 0) : flock).map((butterfly, i) => <div key={i} className="butterfly-flight" style={{
       '--origin-x': `${origin.x}px`, '--origin-y': `${origin.y}px`,
-      '--destination-x': `${compact ? 18 + butterfly.x * .64 : butterfly.x}vw`, '--destination-y': `${butterfly.y}dvh`,
+      '--destination-x': `${compact ? 18 + butterfly.x * .64 : butterfly.x}vw`, '--destination-y': `${butterfly.y}vh`,
       '--size': `${compact ? Math.min(butterfly.size, 64) : butterfly.size}px`, '--delay': `${butterfly.delay}s`,
       '--flight-time': `${butterfly.duration}s`, '--tilt': `${butterfly.tilt}deg`,
       '--wing-time': `${.62 + (i % 5) * .07}s`, color: colors[i % colors.length],
     }}>
-      <div className="butterfly"><div className="butterfly-wing butterfly-wing-left" /><div className="butterfly-wing butterfly-wing-right" /><div className="butterfly-body" /></div>
+      <Butterfly />
     </div>)}
   </div>;
 }

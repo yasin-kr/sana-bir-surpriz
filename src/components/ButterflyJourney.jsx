@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Butterflies from './Butterflies.jsx';
 import Fireworks from './Fireworks.jsx';
+import Butterfly from './Butterfly.jsx';
 import './ButterflyJourney.css';
 
 const petalPoint = i => {
@@ -15,10 +16,6 @@ const petalClip = i => {
   }
   return `polygon(${points.join(',')})`;
 };
-function Butterfly() {
-  return <span className="butterfly" aria-hidden="true"><span className="butterfly-wing butterfly-wing-left" /><span className="butterfly-wing butterfly-wing-right" /><span className="butterfly-body" /></span>;
-}
-
 export default function ButterflyJourney({ origin, onFollow }) {
   const [phase, setPhase] = useState('landing');
   const [landing, setLanding] = useState({ x: innerWidth * .39, y: innerHeight * .74 });
