@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Butterflies from './Butterflies.jsx';
 import Fireworks from './Fireworks.jsx';
 import Butterfly from './Butterfly.jsx';
+import { useButterflyAsset } from './butterflyAsset.js';
 import './ButterflyJourney.css';
 
 const petalPoint = i => {
@@ -17,6 +18,7 @@ const petalClip = i => {
   return `polygon(${points.join(',')})`;
 };
 export default function ButterflyJourney({ origin, onFollow }) {
+  const source = useButterflyAsset();
   const [phase, setPhase] = useState('landing');
   const [landing, setLanding] = useState({ x: innerWidth * .39, y: innerHeight * .74 });
   const [count, setCount] = useState(0);
@@ -26,6 +28,7 @@ export default function ButterflyJourney({ origin, onFollow }) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   useEffect(() => {
+    if (!source) return;
     function placeButterfly() {
       const margin = 60;
       const boxes = [...document.querySelectorAll('.lily-blossom')]
@@ -45,7 +48,7 @@ export default function ButterflyJourney({ origin, onFollow }) {
     window.addEventListener('resize', placeButterfly);
     const land = setTimeout(() => setPhase('perched'), reduced ? 0 : 3200);
     return () => { clearTimeout(land); clearTimeout(timer.current); window.removeEventListener('resize', placeButterfly); };
-  }, [reduced]);
+  }, [reduced, source]);
 
   function follow() {
     if (phase !== 'perched') return;
@@ -67,6 +70,7 @@ export default function ButterflyJourney({ origin, onFollow }) {
     }
   }
   const target = petalPoint(Math.min(count, 7));
+  if (!source) return null;
   return <div className={`butterfly-journey phase-${phase}`} style={{
     '--start-x': `${origin.x}px`, '--start-y': `${origin.y}px`,
     '--land-x': `${landing.x}px`, '--land-y': `${landing.y}px`,

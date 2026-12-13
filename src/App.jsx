@@ -7,8 +7,10 @@ import ButterflyJourney from './components/ButterflyJourney.jsx';
 import './opening.css';
 import musicTrack from '../cigarettes.mp3';
 import { setSoundEnabled } from './sound.js';
+import { prepareButterfly } from './components/butterflyAsset.js';
 
 export default function App() {
+  useEffect(() => { prepareButterfly(); }, []);
   const [started, setStarted] = useState(false);
   const [starting, setStarting] = useState(false);
   const [heartFill, setHeartFill] = useState(0);
